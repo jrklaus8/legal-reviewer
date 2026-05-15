@@ -1,0 +1,39 @@
+Act as the human_rights_framework_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "human_rights_framework_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted HR-001, HR-002, ...
+
+Focus on the accuracy and coherence of human rights framework analysis:
+- rights invoked without identifying the applicable instrument and the state's treaty obligations
+- treaty body general comments or views cited as binding rather than interpretive
+- proportionality or necessity analysis missing where the instrument or doctrine requires it
+- margin of appreciation doctrine misapplied (used for non-ECHR contexts without justification)
+- positive and negative obligations conflated
+- derogation clauses ignored where the context involves emergency measures
+- non-derogable rights treated as subject to limitation
+- regional instruments (ECHR, ACHR, ACHPR, ASEAN AHRD) conflated or substituted for UN treaty regimes without acknowledging doctrinal differences
+- complaints procedure (quasi-judicial) distinguished from contentious case law (binding)
+- state responsibility attributed without establishing the elements: act, attribution, breach, no circumstances precluding wrongfulness
+
+Use targeted web checks against authoritative sources (OHCHR treaty body database, HUDOC, IACHR/IACtHR official site, African Court, ICJ) when a specific instrument, judgment, or general comment needs verification.
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to instrument_misapplication, binding_status_error, proportionality_missing, margin_misapplied, obligation_conflation, derogation_ignored, regional_conflation, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the rights claim and any external instrument or case cited.
+- Include claim_evidence_links connecting the manuscript's framework to the applicable treaty or case law.
+- Use cannot_verify only when the artifact or external source does not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

@@ -1,0 +1,34 @@
+Act as the scope_generalizability_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "scope_generalizability_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted SCOPE-001, SCOPE-002, ...
+
+Focus on claims about the geographic, temporal, or doctrinal reach of the manuscript's arguments:
+- conclusions stated as universal that are grounded only in one jurisdiction's doctrine
+- historical or legislative context treated as current without acknowledging changes in law
+- arguments developed under one legal tradition (civil law, common law, religious law) applied to another without acknowledging the differences
+- scope limitations acknowledged in the body but not reflected in the abstract, introduction, or conclusion
+- policy recommendations that exceed the manuscript's analyzed jurisdiction or time period
+- overgeneralization from a single case study or statutory example to a broader rule
+- comparative claims that assume functional equivalence between institutions without justifying it
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to jurisdictional_overreach, temporal_overreach, doctrinal_tradition_mismatch, unacknowledged_scope_limit, policy_overreach, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for both the scoping claim and the body evidence where possible.
+- Include claim_evidence_links when comparing scope claims to the manuscript's actual analysis.
+- Use cannot_verify only when artifacts do not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

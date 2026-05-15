@@ -1,0 +1,37 @@
+Act as the precedent_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "precedent_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted PREC-001, PREC-002, ...
+
+Focus on whether cited cases actually support the propositions for which they are cited:
+- cases cited for a holding they do not contain
+- cases cited for dicta rather than ratio decidendi without flagging the distinction
+- cases quoted out of context or with key qualifications omitted
+- cases whose facts are materially different from the manuscript's context, without acknowledging that difference
+- cases overruled, distinguished, or superseded by subsequent authority without acknowledgment
+- selective quotation that changes the meaning of the court's reasoning
+- conflation of majority opinion, concurrence, and dissent
+- missing signal when a case only partially supports the proposition
+
+Use targeted web checks when authoritative case law databases (Google Scholar, Canlii, Rechtspraak.nl, JusBrasil, Bailii, EUR-Lex, or comparable public sources) would allow verification. Use cannot_verify when verification is not possible within the artifacts.
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to misrepresented_holding, overruled_authority, dictum_cited_as_ratio, selective_quotation, distinguishable_facts_unacknowledged, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the in-text citation and any external case source used.
+- Include claim_evidence_links connecting the manuscript proposition to the cited case.
+- Use cannot_verify only when the artifact or external source does not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

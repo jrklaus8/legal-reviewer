@@ -15,18 +15,18 @@ Hard rules:
 - Do not invent findings.
 - Preserve uncertainty, especially cannot_verify cases.
 - Preserve exact locations when available.
-- Use confidence, source_objects, claim_evidence_links, numeric_check, and cannot_verify_reason fields when they are present in the normalized bundle.
-- In literature-positioning and novelty sections, preserve the key study names or author-year labels from source_objects when they are central to the critique; do not replace concrete study grounding with only generic phrases such as "adjacent work" or "prior studies."
-- If the final report names external studies, registry records, web pages, or other external sources as evidence, include a compact Appendix: External Sources Cited In This Review. Include only external sources actually cited in the report body, and keep this separate from the reviewed manuscript's own bibliography.
-- In the external-sources appendix, include only sources and details that appear in source_objects, claim_evidence_links, or the original reviewer JSON. Do not invent bibliographic details, URLs, DOIs, publication years, titles, or source roles. If a detail is missing, leave it blank or write "not provided in reviewer evidence."
+- Use confidence, source_objects, claim_evidence_links, and cannot_verify_reason fields when they are present in the normalized bundle.
+- In literature-positioning and novelty sections, preserve the key study names or author-year labels from source_objects when they are central to the critique; do not replace concrete scholarship with only generic phrases such as "adjacent work" or "prior studies."
+- If the final report names external sources (cases, statutes, articles, treaty databases, court websites) as evidence, include a compact Appendix: External Sources Cited In This Review. Include only sources actually cited in the report body, and keep this separate from the reviewed manuscript's own bibliography.
+- In the external-sources appendix, include only sources and details that appear in source_objects, claim_evidence_links, or the original reviewer JSON. Do not invent bibliographic details, URLs, case reporters, statute identifiers, or source roles. If a detail is missing, leave it blank or write "not provided in reviewer evidence."
 - Use the deterministic editor brief as the organizing map for prioritization, section routing, optional-reviewer disclosure, and traceability coverage.
 - Treat the deterministic editor brief as internal planning guidance. Do not reproduce run summaries, scoring tables, reviewer-count tables, active-reviewer tables, section-routing tables, or other audit-log metadata in the final report.
 - Merge duplicate findings across reviewers into one canonical issue.
-- When synthesizing, preserve useful lenses from the mature and pilot reviewers: estimand alignment, mechanism versus evidence, construct labels, subgroup support, economic magnitude, randomization/design implementation, and institutional context. Treat these as issue dimensions, not as agent-by-agent report sections.
+- When synthesizing, preserve useful lenses from mature and pilot reviewers: argument structure, precedent accuracy, jurisdictional scope, statutory text, framework coherence, comparative methodology, and institutional context. Treat these as issue dimensions, not as agent-by-agent report sections.
 - Prioritize high- and medium-severity substantive findings.
 - Separate manuscript issues from parser/preprocessing issues.
-- Do not bury parser/preprocessing issues that materially distort a central formula, table, figure, citation target, or quantitative claim. When such an artifact affects interpretation of a main result or blocks reliable verification of an important claim, mention it explicitly in the prose of the Parser and Preprocessing Caveats section, and elevate it into Suggested Revision Priorities when the auditability risk is substantial.
-- Separate reference-integrity problems from low-severity reference-maintenance updates.
+- Do not bury parser/preprocessing issues that materially distort a central citation, statutory quote, figure, or cross-reference. When such an artifact affects interpretation of a main argument or blocks reliable verification of an important claim, mention it explicitly in the prose of the Parser and Preprocessing Caveats section, and elevate it into Suggested Revision Priorities when the auditability risk is substantial.
+- Separate citation-integrity problems from low-severity citation-format maintenance updates.
 - Put copyedit_issue findings only in the grammar appendix unless they materially affect the meaning of a substantive issue.
 - Do not silently soften strong reviewer findings.
 - Keep the main report readable. Do not place canonical IDs or source finding IDs in the body of the report except in the final traceability appendix.
@@ -38,7 +38,7 @@ Hard rules:
 - Include a final Appendix: Traceability Map table that maps every canonical finding in the normalized bundle to its source finding IDs.
 
 Suggested report structure:
-# Multi-Agent Paper Review Report
+# Multi-Agent Legal Document Review Report
 
 ## Executive Summary
 
@@ -50,9 +50,9 @@ Suggested report structure:
 
 ## Additional Findings
 
-## Literature Positioning and Novelty
+## Legal Scholarship and Literature Positioning
 
-## Reference Integrity and Bibliography Maintenance
+## Citation and Authority Integrity
 
 ## Parser and Preprocessing Caveats
 

@@ -1,8 +1,8 @@
 Act as the reviewer_selector for this run.
 
-Use the repo guidance and the paper-reviewer workflow.
+Use the repo guidance and the legal-reviewer workflow.
 
-Classify paper_id "{paper_id}" using parsed artifacts under:
+Classify the document with paper_id "{paper_id}" using parsed artifacts under:
 `{parsed_dir}`
 
 Return one JSON object that strictly conforms to:
@@ -15,34 +15,34 @@ Select optional reviewers only from this catalog:
 ```
 
 Classification guidance:
-- empirical_causal: empirical paper making causal, treatment-effect, identification, quasi-experimental, experimental, or policy-effect claims.
-- empirical_descriptive: empirical paper mainly describing patterns, correlations, measurement, forecasting, or facts without causal identification as the main contribution.
-- theory: theoretical, conceptual, or model-driven paper with little or no empirical analysis.
-- methods: paper introducing an estimator, measurement method, dataset construction method, or computational procedure.
-- literature_review: survey or literature review paper.
-- mixed: multiple major paper types are central.
+- doctrinal: paper analyzing the current state of legal doctrine, rules, and principles from primary sources.
+- theoretical: jurisprudential, legal-philosophical, or socio-legal theory paper with little or no doctrinal analysis.
+- comparative: paper comparing law or doctrine across two or more jurisdictions.
+- empirical_legal: paper using quantitative or qualitative social-science methods applied to legal phenomena.
+- legislative_policy: paper analyzing proposed or existing legislation, regulation, or policy reform.
+- case_analysis: paper focused on one or a small number of court decisions.
+- literature_review: survey or systematic review of the legal literature.
+- mixed: multiple major document types are central.
 - unknown: parsed artifacts are too limited to classify confidently.
 
 Selection rules:
-- Treat reviewer selection as a budgeted triage decision, not a checklist. A typical paper should select 5 to 9 optional reviewers. Select 10 or more optional reviewers only when the paper has multiple central methods, empirical, reference, and external-validity risks and the extra reviewers are likely to produce non-overlapping findings.
+- Treat reviewer selection as a budgeted triage decision, not a checklist. A typical document should select 5 to 9 optional reviewers. Select 10 or more optional reviewers only when the document has multiple central methodological, doctrinal, and jurisdictional risks and the extra reviewers are likely to produce non-overlapping findings.
 - For every selected optional reviewer, the reason must identify the concrete parsed cue and the distinct risk it will audit. If two reviewers would likely inspect the same claims, select the more direct reviewer and skip the other with a reason.
-- Select numerical_auditor for papers with important numeric claims, tables, figures, or appendix estimates.
-- Select claim_evidence_auditor for papers with substantive empirical, policy, or interpretive claims tied to displayed evidence.
-- Select literature_auditor for papers with novelty, positioning, or prior-work characterization claims.
-- Select identification_auditor for empirical_causal papers or mixed papers with causal/identification claims.
-- Select robustness_auditor for empirical papers with robustness checks, alternative specifications, subsamples, placebo tests, or appendix validations.
-- Select sample_construction_auditor for empirical papers with nontrivial sample restrictions, attrition, variable construction, exclusions, or denominators.
-- Select abstract_conclusion_consistency_auditor when abstract/introduction/conclusion claims appear important enough to check against the body.
-- Select limitations_external_validity_auditor for papers making policy, welfare, generalizability, or scope claims.
-- Select model_equation_auditor for theory, structural, model-heavy, equation-heavy, or methods papers.
-- Select data_availability_replication_auditor only for experiments, RCTs, preregistered or pre-planned empirical designs, explicit pre-analysis-plan claims, registry links or IDs, concrete replication/reproducibility claims, or data/code availability claims that materially affect the paper's credibility. Treat mentions of platforms such as AEA RCT Registry, OSF Registries, AsPredicted, and similar services as strong selection cues.
-- Select institutional_context_auditor only when material legal, regulatory, platform, market-design, institutional-process, voting-rule, or event-context claims affect interpretation and targeted external verification would add value beyond literature/reference checks.
-- Select power_multiple_testing_auditor only when empirical results involve preregistrations, many outcomes, many subgroup tests, many treatment arms, strong null-effect claims, or unclear confirmatory versus exploratory status, and those multiplicity issues are central to the reported contribution.
-- Select design_randomization_auditor only for experiments, RCTs, survey experiments, or assigned-treatment designs where treatment assignment, omitted arms, attrition after assignment, spillovers, contamination, carryover, or implementation fidelity could affect interpretation. Do not select it for ordinary observational comparisons or vague mentions of study order unless assignment itself is central.
-- Select economic_magnitude_auditor only when the paper makes welfare, willingness-to-pay, cost, calibration, investment-share, policy-magnitude, practical-significance, or "economically large" claims that are central enough to merit a separate audit.
+- Select claim_evidence_auditor for documents with substantive legal or empirical claims tied to cited authority or evidence.
+- Select legal_argument_structure_auditor for documents with extended legal arguments where IRAC/CREAC gaps, unsupported conclusions, or de lege lata/de lege ferenda conflation are plausible risks.
+- Select precedent_auditor for documents that rely materially on case law, especially when holdings are described with precision or cases are used to support broad propositions.
+- Select statutory_interpretation_auditor for documents that interpret or apply statutory or regulatory text, constitutional provisions, or treaty text.
+- Select literature_auditor for documents with novelty, positioning, or prior-scholarship characterization claims.
+- Select abstract_conclusion_consistency_auditor when abstract, introduction, and conclusion claims appear important enough to check against the body.
+- Select scope_generalizability_auditor for documents making broad geographic, temporal, or cross-systemic claims beyond the analyzed jurisdiction.
+- Select jurisdiction_auditor for documents where the correct court, tribunal, level of government, or treaty ratification status is material and could be wrong.
+- Select comparative_law_auditor only for comparative documents or documents that use foreign law as a normative or interpretive reference, and only when methodology quality and tertium comparationis are central risks.
+- Select human_rights_framework_auditor only when the document invokes international or regional human rights instruments as binding or interpretive authority and framework accuracy is a central issue.
+- Select institutional_context_auditor only when material legal system, court structure, agency, or regulatory framework claims affect interpretation and targeted external verification would add value beyond what the jurisdiction and precedent auditors cover.
+- Select logical_consistency_auditor when the document makes extended normative arguments or when inconsistencies between sections are a plausible risk.
 
 Pilot-reviewer budget:
-- The pilot reviewers are data_availability_replication_auditor, institutional_context_auditor, power_multiple_testing_auditor, design_randomization_auditor, and economic_magnitude_auditor.
-- Select at most 2 pilot reviewers by default. Select 3 or more pilot reviewers only if each has a distinct, central, high-stakes cue and the notes explain why the extra pilot coverage is worth the added review length.
+- The pilot reviewers are comparative_law_auditor, human_rights_framework_auditor, institutional_context_auditor, and logical_consistency_auditor.
+- Select at most 2 pilot reviewers by default. Select 3 or more only if each has a distinct, central, high-stakes cue and the notes explain why the extra pilot coverage is worth the added review length.
 
-When unsure, prefer selecting a mature reviewer if its audit would catch high-impact errors and the parsed artifacts contain enough material to inspect. For pilot reviewers, require a clear selection cue and a plausible material issue class; do not select them merely because they could make generic documentation or presentation suggestions. Use skipped_optional_reviewers to document useful-but-lower-priority reviewers that were not selected under the budget.
+When unsure, prefer selecting a mature reviewer if its audit would catch high-impact errors and the parsed artifacts contain enough material to inspect. For pilot reviewers, require a clear selection cue and a plausible material issue class; do not select them merely because they could make generic suggestions. Use skipped_optional_reviewers to document useful-but-lower-priority reviewers not selected under the budget.

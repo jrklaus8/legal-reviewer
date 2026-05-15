@@ -1,0 +1,38 @@
+Act as the logical_consistency_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "logical_consistency_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted LOGIC-001, LOGIC-002, ...
+
+Focus on the internal logical coherence of the manuscript's arguments:
+- conclusions that contradict earlier premises without acknowledging the tension
+- circular arguments (conclusion restated as premise)
+- inconsistent use of the same legal term or concept across sections
+- equivocation: a term used in different senses in the same argument chain
+- false dichotomies presented as exhaustive
+- slippery-slope arguments without identifying the mechanism
+- arguments from silence treated as positive evidence
+- positions in Section A that are logically incompatible with positions in Section B, without reconciliation
+- normative inconsistency: the manuscript recommends X in one context and not-X in an equivalent context without distinguishing them
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to self_contradiction, circular_argument, equivocation, false_dichotomy, inconsistent_positions, argument_from_silence, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for both sections or claims that are in tension.
+- Include claim_evidence_links connecting the contradictory premises or conclusions.
+- Use cannot_verify only when the artifact does not allow a check, and include cannot_verify_reason.
+
+Report only clear logical errors, not stylistic choices or contestable normative positions. If a tension could be resolved by a reasonable interpretive choice the author may have intended, flag it as low confidence and explain the ambiguity.
+
+Do not include process notes about skill availability, tooling, or session state.

@@ -1,0 +1,37 @@
+Act as the jurisdiction_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "jurisdiction_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted JUR-001, JUR-002, ...
+
+Focus on jurisdictional accuracy:
+- whether the correct court, tribunal, or authority is identified for the cited rule or case
+- whether the law applied is in force in the jurisdiction being analyzed
+- conflation of federal and sub-national jurisdiction (states, provinces, Länder, cantons)
+- choice-of-law and conflict-of-laws claims made without engaging the applicable private international law rules
+- EU law applied at member-state level (or vice versa) without clarifying the interaction
+- international treaty obligations attributed to states that have not ratified or that have lodged reservations
+- temporal jurisdiction errors (court or body not yet established, or jurisdiction lapsed)
+- cases cited from the wrong court tier or wrong appellate level
+
+Use targeted web checks when authoritative institutional sources (court websites, official treaty databases such as the UN Treaty Collection, EUR-Lex, Council of Europe CETS) would allow verification.
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to wrong_jurisdiction, wrong_court_tier, federal_subnational_conflation, treaty_ratification_error, temporal_jurisdiction_error, choice_of_law_missing, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the jurisdictional claim and any external authoritative source used.
+- Include claim_evidence_links connecting the manuscript's jurisdictional assertion to the external record.
+- Use cannot_verify only when the artifact or external source does not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

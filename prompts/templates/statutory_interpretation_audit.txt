@@ -1,0 +1,37 @@
+Act as the statutory_interpretation_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "statutory_interpretation_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted STAT-001, STAT-002, ...
+
+Focus on the quality of statutory and regulatory text analysis:
+- statutory text quoted inaccurately or with key words omitted
+- reliance on one interpretive method (textual, purposive, historical, systemic) without acknowledging competing methods or the jurisdiction's hierarchy of interpretive tools
+- legislative history relied upon without identifying the jurisdiction's rules on its admissibility
+- purposive readings that go beyond the statute's scope or contradict its plain meaning without engaging the textual argument
+- regulations or secondary legislation conflated with primary legislation
+- provisions cited without their amendments, or from a version that was not in force at the relevant time
+- constitutional provisions applied without engaging the jurisdiction's settled interpretive doctrine
+- treaty provisions interpreted without engaging the Vienna Convention on the Law of Treaties canons (for international instruments)
+
+Use targeted web checks to verify current statutory text (legislation.gov.uk, legifrance.gouv.fr, planalto.gov.br, laws-lois.justice.gc.ca, EUR-Lex, or comparable official sources) when a material textual claim is at stake.
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to inaccurate_text, method_mismatch, stale_provision, scope_overreach, legislative_history_misuse, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the statutory provision and any external legislative source used.
+- Include claim_evidence_links when comparing the manuscript's reading to the statutory text.
+- Use cannot_verify only when the artifact or external source does not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

@@ -1,17 +1,17 @@
 ---
-name: paper-reviewer
-description: Use this skill when the task is to review an academic paper PDF from the repo input folder, run specialized auditors, and compile a final report.
+name: legal-reviewer
+description: Use this skill when the task is to review a legal document PDF from the repo input folder, run specialized legal auditors, and compile a final report.
 ---
 
-# Paper Reviewer Skill
+# Legal Reviewer Skill
 
-This skill runs a reproducible multi-agent paper-review workflow for academic PDFs.
+This skill runs a reproducible multi-agent legal document review workflow for academic and professional legal PDFs.
 
 ## Use this skill when
-- the input is an academic paper PDF
-- the task is review, auditing, or verification
-- the user wants a structured report
-- the task involves literature claims, references, numeric checks, or internal cross-references
+- the input is a legal document PDF (law review article, court opinion, comparative analysis, legal memo, policy paper)
+- the task is review, auditing, or verification of legal arguments, citations, or doctrinal claims
+- the user wants a structured report on precedent accuracy, argument structure, jurisdiction, or citation format
+- the task involves legal literature claims, references, cross-references, or internal consistency
 
 ## Do not use this skill when
 - the user wants only a summary
@@ -62,18 +62,18 @@ Use editor-only refresh to test narrowly scoped editor prompt changes against th
 ## Critical rules
 - Internal reviewers return JSON only.
 - The editor is the only component that emits final markdown.
-- Literature and reference verification require web search when enabled.
+- Precedent, statutory text, jurisdiction, and citation verification require web search when enabled.
 - Never guess missing evidence; use `cannot_verify`.
 - Preserve exact source locations whenever possible.
 - If parsed artifacts are poor, fix preprocessing before trusting reviewer outputs.
 - Treat parser-quality preflight warnings as reportable caveats; treat high-confidence blocking parser findings as a reason to stop before substantive review.
 - Treat parser repair notes as routing guidance to existing safer artifacts, not as evidence that OCR, tables, figures, or page ordering were actually regenerated.
 - Keep final-report traceability in the traceability appendix. Do not reintroduce repeated traceability footers in the body.
-- Literature and novelty critiques must be grounded in concrete studies or marked `cannot_verify`; do not assert lack of novelty from vague prior-work impressions.
-- If the final report cites external studies, registry records, web pages, or other external evidence, include the external-sources appendix using only source details already present in reviewer evidence.
-- Do not bury parser/preprocessing issues when they materially distort auditability of a central formula, table, figure, citation target, or quantitative claim. Keep them in the parser-caveats section, but mention them explicitly in prose and treat them as revision-priority material when the auditability risk is substantial.
+- Legal literature and novelty critiques must be grounded in concrete scholarship or marked `cannot_verify`; do not assert lack of novelty from vague impressions.
+- If the final report cites external cases, statutes, treaty databases, court websites, or other external evidence, include the external-sources appendix using only source details already present in reviewer evidence.
+- Do not bury parser/preprocessing issues when they materially distort auditability of a central statutory quote, citation, footnote, or cross-reference. Keep them in the parser-caveats section, but mention them explicitly in prose and treat them as revision-priority material when the auditability risk is substantial.
 - Treat `scripts/check_final_report.py` as a structure and traceability smoke check, not as independent verification that external sources are real or current.
-- Treat institutional context, power/multiple testing, design/randomization, and economic magnitude reviewers as narrow optional pilots. They should run only when the selected paper has strong cues for those risks.
+- Treat comparative law, human rights framework, institutional context, and logical consistency reviewers as narrow optional pilots. They should run only when the selected document has strong cues for those risks.
 - If `codex exec --output-last-message` writes only a short acknowledgement for the editor, rely on the wrapper's recovery from the editor transcript and then rerun the final report checker.
 
 ## Output conventions
@@ -83,4 +83,4 @@ Use editor-only refresh to test narrowly scoped editor prompt changes against th
 - Reviewer outputs: `work/<paper_id>/reviews/`
 - Final report: `outputs/<paper_id>/report.md`
 
-The expected final report shape is synthesis-first: executive summary, prose review configuration, roughly 3 to 8 high-confidence highest-priority findings when supported by the evidence, suggested revision priorities, additional findings, domain-specific sections, grammar appendix when needed, external-sources appendix when external evidence is cited, parser-caveat prose that keeps central auditability failures visible, and traceability map appendix.
+The expected final report shape is synthesis-first: executive summary, prose review configuration, roughly 3 to 8 high-confidence highest-priority findings when supported by the evidence, suggested revision priorities, additional findings, legal scholarship and literature positioning section, citation and authority integrity section, grammar appendix when needed, external-sources appendix when external evidence is cited, parser-caveat prose that keeps central auditability failures visible, and traceability map appendix.

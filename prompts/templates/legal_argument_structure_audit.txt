@@ -1,0 +1,35 @@
+Act as the legal_argument_structure_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "legal_argument_structure_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted IRAC-001, IRAC-002, ...
+
+Focus on the logical and rhetorical structure of each legal argument in the manuscript:
+- missing or under-developed issue, rule, application, or conclusion components (IRAC/CREAC gaps)
+- rule statements that are incomplete, outdated, or not supported by the cited authority
+- application sections that skip from the rule to the conclusion without engaging the facts or text of the document
+- conclusions that exceed what the application establishes
+- unexplained leaps between premises
+- arguments that conflate de lege lata (law as it is) with de lege ferenda (law as it should be) without signaling the shift
+- normative claims presented as descriptive legal holdings
+- thesis statements in the introduction or abstract that are not fully addressed in the body
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to missing_rule, incomplete_application, unsupported_conclusion, conflation_descriptive_normative, structural_gap, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the argument section and any authority cited.
+- Include claim_evidence_links when the application or conclusion does not follow from the rule.
+- Use cannot_verify only when artifacts do not allow a check, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.

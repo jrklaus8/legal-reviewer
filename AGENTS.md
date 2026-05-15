@@ -1,11 +1,11 @@
 # AGENTS.md
 
 ## Project purpose
-This repository builds and runs a reproducible multi-agent reviewer for academic economics papers.
+This repository builds and runs a reproducible multi-agent reviewer for legal documents: law review articles, judicial opinions, comparative law analyses, legal memoranda, and policy papers.
 
 The normal workflow is:
 1. Put source PDFs in `inputs/`.
-2. Preprocess each paper into structured artifacts under `work/<paper_id>/parsed/`.
+2. Preprocess each document into structured artifacts under `work/<paper_id>/parsed/`.
 3. Render run-specific prompts under `work/<paper_id>/prompts/`.
 4. Run parser-quality preflight before substantive review.
 5. Optionally run parser repair planning when parser-quality preflight reports high- or medium-severity parser artifacts.
@@ -47,12 +47,12 @@ The normal workflow is:
 ## Preprocessing rules
 - Preserve original page numbering.
 - Normalize whitespace carefully.
-- Never silently remove minus signs, decimal points, percent symbols, parentheses, or appendix labels.
+- Never silently remove minus signs, decimal points, percent symbols, parentheses, section symbols (§), footnote anchors, or appendix labels.
 - Save page-level outputs and inventories so downstream reviewers can cite locations precisely.
 - Use OCR only when text extraction clearly fails or the PDF is scanned/image-only.
 
 ## Reviewer rules
-- Literature and reference verification require web search when enabled.
+- Precedent, statutory text, jurisdiction, and citation verification require web search when enabled.
 - Never guess missing evidence; use `cannot_verify` or equivalent failure labels.
 - Preserve exact source locations whenever possible.
 - Keep reviewer outputs modular so failed reviewers can be rerun independently.

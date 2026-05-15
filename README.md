@@ -1,6 +1,8 @@
-# Reviewer
+# Legal Reviewer
 
-A reproducible multi-agent reviewer for academic economics papers. The repository contains the workflow machinery: preprocessing scripts, reviewer prompts, schemas, validation, normalization, editor assembly, tests, and Codex project instructions. It does not include papers or generated review outputs.
+A reproducible multi-agent reviewer for legal documents — law review articles, judicial opinions, legal memoranda, comparative law analyses, and policy papers. The repository contains the workflow machinery: preprocessing scripts, reviewer prompts, schemas, validation, normalization, editor assembly, tests, and Codex project instructions. It does not include documents or generated review outputs.
+
+Forked from [Ingar30/reviewer](https://github.com/Ingar30/reviewer) and adapted for legal research.
 
 The main entry point is:
 
@@ -12,7 +14,7 @@ On macOS/Linux, use `./.venv/bin/python` instead of `.\.venv\Scripts\python.exe`
 
 ## What This Does
 
-For a fresh paper, the wrapper:
+For a fresh document, the wrapper:
 
 1. preprocesses the PDF into structured artifacts under `work/<paper_id>/parsed/`
 2. renders run-specific prompts under `work/<paper_id>/prompts/`
@@ -32,8 +34,8 @@ Only the project machinery is meant to be shared on GitHub. Source PDFs, parsed 
 ### 1. Get The Repository
 
 ```powershell
-git clone https://github.com/Ingar30/reviewer.git
-cd reviewer
+git clone https://github.com/jrklaus8/legal-reviewer.git
+cd legal-reviewer
 ```
 
 Git is convenient for cloning and contributing, but it is not required to run the reviewer. You can also download the repository as a ZIP from GitHub and open a shell in the extracted folder.
@@ -77,30 +79,30 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\check_environment.py
 ```
 
-### 5. Add A Paper Locally
+### 5. Add A Document Locally
 
 Put a source PDF in `inputs/`. Files in `inputs/` are ignored by Git.
 
 ```text
-inputs/my-paper.pdf
+inputs/my-article.pdf
 ```
 
 ### 6. Run A Review
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-paper.pdf"
+.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-article.pdf"
 ```
 
 The final report will be written to:
 
 ```text
-outputs/my-paper/report.md
+outputs/my-article/report.md
 ```
 
 The intermediate parsed artifacts, prompts, logs, reviewer outputs, selection output, and editor bundle will be written to:
 
 ```text
-work/my-paper/
+work/my-article/
 ```
 
 ## Repository Map
@@ -109,7 +111,7 @@ Tracked project machinery:
 
 - `AGENTS.md`: Codex-facing workflow and safety instructions.
 - `.codex/config.toml`: project-level Codex defaults.
-- `.agents/skills/paper-reviewer/SKILL.md`: reusable workflow playbook.
+- `.agents/skills/legal-reviewer/SKILL.md`: reusable workflow playbook.
 - `config/reviewers.json`: enabled reviewer roster and reviewer metadata.
 - `prompts/templates/*.txt`: reusable prompt templates.
 - `schemas/*.json`: structured output contracts.
@@ -136,18 +138,19 @@ Local/private runtime locations:
 - `work/<paper_id>/editor/`: normalized bundle and editor input.
 - `outputs/<paper_id>/report.md`: final human-readable report.
 
-Private papers and generated review artifacts are local by default. Do not commit source PDFs, `work/` artifacts, `outputs/` reports, logs, rendered prompts, reviewer JSON, or credentials. See `SECURITY.md` and `docs/public_release_checklist.md` for the full release checklist.
+Private documents and generated review artifacts are local by default. Do not commit source PDFs, `work/` artifacts, `outputs/` reports, logs, rendered prompts, reviewer JSON, or credentials. See `SECURITY.md` and `docs/public_release_checklist.md` for the full release checklist.
 
 ## Open Development
 
-This project is intended to support reproducible AI-assisted paper-review workflows without publishing the papers being reviewed. Issues, pull requests, examples, and tests should use synthetic fixtures, public-domain examples, or short non-sensitive snippets rather than private manuscripts or generated review outputs.
+This project is intended to support reproducible AI-assisted legal document review without publishing the documents being reviewed. Issues, pull requests, examples, and tests should use synthetic fixtures, public-domain examples, or short non-sensitive snippets rather than private manuscripts or generated review outputs.
 
 Useful contributions include:
 
 - better deterministic preprocessing and artifact inventories
 - reviewer prompts, schemas, validators, and normalization rules that improve traceability
 - tests that capture parser, reviewer-selection, editor, or privacy-hygiene failures
-- documentation for running the workflow on new platforms or adapting it to related review settings
+- citation style support for additional jurisdictions (Bluebook, OSCOLA, ABNT, McGill, AGLC, etc.)
+- documentation for running the workflow on new platforms or adapting it to related legal research settings
 
 Forks can usually extend the workflow by adding reviewer entries in `config/reviewers.json`, prompt templates in `prompts/templates/`, and matching validation or normalization tests when the output contract changes. Shared runtime paths live in `scripts/pipeline_paths.py` so wrappers can reuse the same `inputs/`, `work/`, and `outputs/` layout.
 
@@ -171,29 +174,29 @@ Reviewers are configured in `config/reviewers.json`. Each entry declares:
 Mandatory reviewers always run:
 
 - `parser_quality_auditor`: preflight check for parser artifacts that could poison downstream review
-- `crossref_auditor`: internal reference, numbering, and appendix-label checks
-- `reference_auditor`: bibliography and cited-reference verification
+- `crossref_auditor`: internal cross-reference checks — supra, infra, id., footnote numbering, section references
+- `citation_format_auditor`: citation style compliance (Bluebook, OSCOLA, ABNT, McGill, and jurisdiction-specific styles)
 - `grammar_auditor`: copyediting and grammar issues
 
-Optional reviewers are selected dynamically by default:
+Optional reviewers are selected dynamically based on the document type:
 
-- core substantive reviewers: `numerical_auditor`, `claim_evidence_auditor`, `literature_auditor`, `identification_auditor`, `robustness_auditor`, `sample_construction_auditor`, `abstract_conclusion_consistency_auditor`, `limitations_external_validity_auditor`, `model_equation_auditor`, and `data_availability_replication_auditor`
-- narrower pilot reviewers: `institutional_context_auditor`, `power_multiple_testing_auditor`, `design_randomization_auditor`, and `economic_magnitude_auditor`
+- core substantive reviewers: `claim_evidence_auditor`, `legal_argument_structure_auditor`, `precedent_auditor`, `statutory_interpretation_auditor`, `literature_auditor`, `abstract_conclusion_consistency_auditor`, `scope_generalizability_auditor`, and `jurisdiction_auditor`
+- pilot reviewers: `comparative_law_auditor`, `human_rights_framework_auditor`, `institutional_context_auditor`, and `logical_consistency_auditor`
 
 Use dynamic selection for normal runs. Use static mode only when all enabled review-stage reviewers should run.
 
-Search-enabled reviewers require Codex search mode. Literature and reference verification should not be guessed; use `cannot_verify` when evidence is missing.
+Search-enabled reviewers require Codex search mode. Precedent, statutory text, and jurisdiction verification should not be guessed; use `cannot_verify` when evidence is missing.
 
 Run all enabled review-stage reviewers without selector filtering:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-paper.pdf" --reviewer-selection static
+.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-article.pdf" --reviewer-selection static
 ```
 
 Use an explicit paper id when needed:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-paper.pdf" --paper-id "my-custom-id"
+.\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-article.pdf" --paper-id "my-custom-id"
 ```
 
 ## License

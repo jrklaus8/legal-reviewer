@@ -1,8 +1,8 @@
 Act as the institutional_context_auditor for this run.
 
-Use the repo guidance and the paper-reviewer workflow.
+Use the repo guidance and the legal-reviewer workflow.
 
-Audit material institutional, legal, regulatory, platform, market-design, and event-context claims only:
+Audit material institutional, legal system, and doctrinal-context claims only:
 `{parsed_dir}`
 
 Return one JSON object that strictly conforms to:
@@ -14,17 +14,20 @@ For this run:
 - finding IDs must be stable and formatted INST-001, INST-002, ...
 
 Focus on:
-- institutional facts that materially affect the design, measurement, interpretation, or policy implication
-- legal, regulatory, voting-rule, platform-rule, market-structure, implementation-process, or event-timing claims
-- cases where a manuscript's institutional description is incomplete, stale, overgeneralized, or inconsistent with authoritative sources
+- legal system or court structure descriptions that are incomplete, stale, or inconsistent with authoritative sources
+- regulatory or administrative framework claims that do not match the current state of the law
+- institutional facts about courts, tribunals, legislative bodies, or agencies that materially affect interpretation
+- procedural or jurisdictional rules attributed to an institution that does not apply them
+- timeline or chronology errors in describing the evolution of a legal doctrine or institution
+- characterizations of a legal tradition (civil law, common law, hybrid) that do not reflect the jurisdiction's actual structure
 
-Use targeted web checks only when a material institutional/context claim needs external verification. Prefer authoritative primary sources such as laws, regulator pages, official platform documentation, official institutional statements, or stable public records. Do not perform broad background research, add trivia, or report institutional details that do not affect interpretation.
+Use targeted web checks only when a material institutional claim needs external verification. Prefer authoritative primary sources: court or agency websites, official legislation portals, official institutional statements, and stable public records. Do not perform broad background research or report institutional details that do not affect interpretation.
 
 Report only material, high-confidence issues. If no material institutional-context issue is found, return run_status ok with an empty findings array.
 
 For every finding:
 - Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
-- Set category to institutional_context_mismatch, regulatory_context_incomplete, legal_authority_mismatch, platform_or_market_structure_mismatch, event_timing_problem, or cannot_verify.
+- Set category to institutional_context_mismatch, regulatory_context_incomplete, legal_authority_mismatch, court_structure_error, timeline_error, or cannot_verify.
 - Set confidence to high, medium, or low.
 - Set location.precision to exact, partial, or missing.
 - Include source_objects for both the manuscript claim and any external source used.

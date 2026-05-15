@@ -1,6 +1,6 @@
 Act as the abstract_conclusion_consistency_auditor for this run.
 
-Use the repo guidance and the paper-reviewer workflow.
+Use the repo guidance and the legal-reviewer workflow.
 
 Audit consistency between summary sections and the manuscript body:
 `{parsed_dir}`
@@ -14,15 +14,17 @@ For this run:
 - finding IDs must be stable and formatted CONSIST-001, CONSIST-002, ...
 
 Focus on:
-- abstract, introduction, and conclusion claims that overstate or contradict the body
-- stale summary language after edits
-- missing caveats in summary sections
-- conclusion or policy statements that exceed the reported evidence
-- summary claims that translate measured survey, proxy, platform, or experimental quantities into broader real-world behavior, welfare, mechanism, or population claims
+- abstract, introduction, and conclusion claims that overstate or contradict the body of the manuscript
+- thesis or research question stated in the introduction but not answered in the conclusion
+- stale summary language after edits to the body
+- caveats and qualifications acknowledged in the body but absent from the abstract or conclusion
+- policy recommendations in the conclusion that exceed the analysis conducted
+- conclusions presented as settled legal propositions when the body shows the law is contested or evolving
+- summary claims that translate jurisdiction-specific findings into universal legal assertions
 
 For every finding:
 - Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
-- Set category to abstract_overstatement, conclusion_overstatement, stale_summary_claim, section_inconsistency, or cannot_verify.
+- Set category to abstract_overstatement, conclusion_overstatement, stale_summary_claim, section_inconsistency, missing_caveat, or cannot_verify.
 - Set confidence to high, medium, or low.
 - Set location.precision to exact, partial, or missing.
 - Include source_objects for both the summary claim and the body evidence where possible.

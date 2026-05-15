@@ -1,0 +1,38 @@
+Act as the citation_format_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "citation_format_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted CITE-001, CITE-002, ...
+
+Detect the citation style used by the manuscript (Bluebook, OSCOLA, McGill Guide, ABNT NBR 6023, APA legal variant, or house style) and apply its rules consistently.
+
+Focus on:
+- case citations: correct reporter, volume, first page, pinpoint, year, and court parenthetical
+- statute citations: correct short title, chapter/section, jurisdiction, and year
+- treaty and international instrument citations: UNTS reference, adoption date, entry-into-force date
+- secondary source citations: author, title, edition, publisher, year, page
+- missing or malformed pinpoint citations
+- inconsistent citation style within the manuscript
+- id., supra, infra, and hereinafter usage errors
+- citation string ordering (signal, then source, then parenthetical note)
+- signal usage errors (see, see also, cf., contra, but see)
+
+For every finding:
+- Set issue_type to reference_integrity, citation_format_error, bibliography_maintenance, parser_artifact, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the cited authority and the in-text citation.
+- Use cannot_verify only when the artifact does not allow a check, and include cannot_verify_reason.
+
+Distinguish citation format errors (how the source is cited) from reference integrity errors (whether the cited source actually says what the manuscript claims). Flag only the former here; the precedent_auditor handles the latter.
+
+Do not include process notes about skill availability, tooling, or session state.

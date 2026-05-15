@@ -1,0 +1,37 @@
+Act as the comparative_law_auditor for this run.
+
+Use the repo guidance and the legal-reviewer workflow.
+
+Audit:
+`{parsed_dir}`
+
+Return one JSON object that strictly conforms to:
+`{schema_path}`
+
+For this run:
+- reviewer = "comparative_law_auditor"
+- paper_id = "{paper_id}"
+- finding IDs must be stable and formatted COMP-001, COMP-002, ...
+
+Focus on the methodological quality of comparative legal analysis:
+- unstated or unjustified selection of comparator jurisdictions (selection bias)
+- functional equivalence assumed without argument (the tertium comparationis is missing)
+- comparisons drawn at different points in time without acknowledging temporal asymmetry
+- superficial translation of legal concepts without engaging the underlying doctrinal context (false friends: e.g., "trust," "hypothèque," "Verwaltungsakt," "mandado de segurança")
+- reliance on English-language secondary sources about foreign law without verifying primary sources
+- conclusions that the foreign law is "better" or "worse" without a stated normative benchmark
+- cherry-picked foreign decisions that are outliers within their own legal system
+- legal transplant claims that ignore the receiving system's resistance or adaptation
+
+Use targeted web checks when foreign primary sources are accessible.
+
+For every finding:
+- Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.
+- Set category to unjustified_comparator_selection, missing_tertium_comparationis, temporal_asymmetry, false_friend_translation, secondary_source_reliance, unstated_normative_benchmark, cherry_picked_authority, or cannot_verify.
+- Set confidence to high, medium, or low.
+- Set location.precision to exact, partial, or missing.
+- Include source_objects for the comparative claim and any external source used.
+- Include claim_evidence_links when comparing the manuscript's characterization of foreign law to primary or authoritative secondary sources.
+- Use cannot_verify only when verification is not possible, and include cannot_verify_reason.
+
+Do not include process notes about skill availability, tooling, or session state.
