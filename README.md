@@ -4,6 +4,8 @@ A reproducible multi-agent reviewer for legal documents — law review articles,
 
 Forked from [Ingar30/reviewer](https://github.com/Ingar30/reviewer) and adapted for legal research.
 
+> **AI Disclosure** — This tool uses large language models (via Codex/Claude) to generate structured review findings. All outputs are AI-generated assessments and must be verified by a qualified legal professional before being relied upon. The tool does not provide legal advice. Findings marked `cannot_verify` reflect the limits of automated verification, not a determination on the merits. See the [Credits and Acknowledgments](../../wiki/Credits-and-Acknowledgments) wiki page for full attribution.
+
 The main entry point is:
 
 ```powershell
@@ -198,6 +200,30 @@ Use an explicit paper id when needed:
 ```powershell
 .\.venv\Scripts\python.exe scripts\review_paper.py --pdf "inputs\my-article.pdf" --paper-id "my-custom-id"
 ```
+
+## External Data Source: Legal Data Hunter
+
+Search-enabled reviewers use [Legal Data Hunter](https://legaldatahunter.com) as their primary
+external corpus — 16M+ indexed legal documents (case law, legislation, treaties) from 110+
+countries, maintained by the open-source [World Wide Law](https://github.com/worldwidelaw/legal-sources)
+project. Connect it to your Codex or Claude session via the official connector:
+
+```
+https://claude.com/connectors/legal-data-hunter
+```
+
+See [`docs/legal_data_hunter_integration.md`](docs/legal_data_hunter_integration.md) for the
+full integration guide, including which reviewers use it and the fallback source priority.
+
+## Credits
+
+Built on the foundation of [Ingar30/reviewer](https://github.com/Ingar30/reviewer). Legal
+writing guidance draws on the [persuasive-legal-writing](https://github.com/jrklaus8/persuasive-legal-writing)
+skill by Larissa Meredith-Flister. External legal data is powered by the
+[World Wide Law / Legal Data Hunter](https://github.com/worldwidelaw/legal-sources) project.
+
+See the [Credits and Acknowledgments](../../wiki/Credits-and-Acknowledgments) wiki page for
+full attribution, including all models, tools, and contributors cited during development.
 
 ## License
 

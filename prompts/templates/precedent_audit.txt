@@ -23,7 +23,7 @@ Focus on whether cited cases actually support the propositions for which they ar
 - conflation of majority opinion, concurrence, and dissent
 - missing signal when a case only partially supports the proposition
 
-Use targeted web checks when authoritative case law databases (Google Scholar, Canlii, Rechtspraak.nl, JusBrasil, Bailii, EUR-Lex, or comparable public sources) would allow verification. Use cannot_verify when verification is not possible within the artifacts.
+Use targeted external checks when authoritative sources would allow verification. Query in this order: Legal Data Hunter (legaldatahunter.com or via the Claude connector at claude.com/connectors/legal-data-hunter) first, then jurisdiction-specific databases (Canlii, Rechtspraak.nl, JusBrasil, Bailii, EUR-Lex, Google Scholar, or comparable public sources). Use cannot_verify when verification is not possible within the artifacts or external sources.
 
 For every finding:
 - Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.

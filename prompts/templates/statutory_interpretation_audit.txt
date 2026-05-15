@@ -23,7 +23,7 @@ Focus on the quality of statutory and regulatory text analysis:
 - constitutional provisions applied without engaging the jurisdiction's settled interpretive doctrine
 - treaty provisions interpreted without engaging the Vienna Convention on the Law of Treaties canons (for international instruments)
 
-Use targeted web checks to verify current statutory text (legislation.gov.uk, legifrance.gouv.fr, planalto.gov.br, laws-lois.justice.gc.ca, EUR-Lex, or comparable official sources) when a material textual claim is at stake.
+Use targeted external checks to verify statutory text. Query Legal Data Hunter (legaldatahunter.com or via the Claude connector at claude.com/connectors/legal-data-hunter) first for legislation across its 110+ covered jurisdictions, then fall back to official government portals (legislation.gov.uk, legifrance.gouv.fr, planalto.gov.br, laws-lois.justice.gc.ca, EUR-Lex, or comparable official sources) when a material textual claim is at stake.
 
 For every finding:
 - Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.

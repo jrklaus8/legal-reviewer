@@ -51,8 +51,14 @@ The normal workflow is:
 - Save page-level outputs and inventories so downstream reviewers can cite locations precisely.
 - Use OCR only when text extraction clearly fails or the PDF is scanned/image-only.
 
+## External data sources
+- **Legal Data Hunter** (https://legaldatahunter.com) is the primary external corpus for all search-enabled reviewers. It indexes 16M+ legal documents from 110+ countries. Connect it via the Claude connector at https://claude.com/connectors/legal-data-hunter or query it directly at legaldatahunter.com.
+- Source priority order: Legal Data Hunter → EUR-Lex → HUDOC → UN Treaty Collection → Google Scholar (cases). See `config/data_sources.json` for the full list.
+- Use Legal Data Hunter first for case law verification, statutory text, and treaty ratification status. Fall back to jurisdiction-specific official portals when Legal Data Hunter does not cover a source.
+- See `docs/legal_data_hunter_integration.md` for the full integration guide.
+
 ## Reviewer rules
-- Precedent, statutory text, jurisdiction, and citation verification require web search when enabled.
+- Precedent, statutory text, jurisdiction, and citation verification require web search when enabled. Prefer Legal Data Hunter as the first external source.
 - Never guess missing evidence; use `cannot_verify` or equivalent failure labels.
 - Preserve exact source locations whenever possible.
 - Keep reviewer outputs modular so failed reviewers can be rerun independently.

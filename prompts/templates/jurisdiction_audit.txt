@@ -23,7 +23,7 @@ Focus on jurisdictional accuracy:
 - temporal jurisdiction errors (court or body not yet established, or jurisdiction lapsed)
 - cases cited from the wrong court tier or wrong appellate level
 
-Use targeted web checks when authoritative institutional sources (court websites, official treaty databases such as the UN Treaty Collection, EUR-Lex, Council of Europe CETS) would allow verification.
+Use targeted external checks when authoritative sources would allow verification. Query Legal Data Hunter (legaldatahunter.com or via the Claude connector at claude.com/connectors/legal-data-hunter) first, then authoritative institutional sources (court websites, UN Treaty Collection at treaties.un.org, EUR-Lex, Council of Europe CETS) as needed.
 
 For every finding:
 - Set issue_type to manuscript_issue, parser_artifact, or cannot_verify.

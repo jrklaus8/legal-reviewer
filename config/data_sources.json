@@ -1,0 +1,68 @@
+{
+  "external_data_sources": [
+    {
+      "name": "legal_data_hunter",
+      "display_name": "Legal Data Hunter / World Wide Law",
+      "description": "16M+ indexed legal documents from 110+ countries — case law, legislation, and treaties. Primary external source for all search-enabled reviewers.",
+      "url": "https://legaldatahunter.com",
+      "github": "https://github.com/worldwidelaw/legal-sources",
+      "claude_connector": "https://claude.com/connectors/legal-data-hunter",
+      "license": "AGPL-3.0",
+      "coverage": ["legislation", "case_law", "eu_instruments"],
+      "preferred_for": [
+        "precedent_auditor",
+        "statutory_interpretation_auditor",
+        "jurisdiction_auditor",
+        "citation_format_auditor",
+        "comparative_law_auditor",
+        "human_rights_framework_auditor",
+        "institutional_context_auditor"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "google_scholar_cases",
+      "display_name": "Google Scholar — Case Law",
+      "url": "https://scholar.google.com",
+      "description": "Fallback for case law not covered by Legal Data Hunter.",
+      "coverage": ["case_law"],
+      "preferred_for": [],
+      "enabled": true
+    },
+    {
+      "name": "eur_lex",
+      "display_name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu",
+      "description": "Official EU law database — treaties, regulations, directives, CJEU decisions.",
+      "coverage": ["eu_legislation", "eu_case_law", "treaties"],
+      "preferred_for": ["statutory_interpretation_auditor", "human_rights_framework_auditor"],
+      "enabled": true
+    },
+    {
+      "name": "un_treaty_collection",
+      "display_name": "UN Treaty Collection",
+      "url": "https://treaties.un.org",
+      "description": "Authoritative source for treaty ratification status, reservations, and declarations.",
+      "coverage": ["treaties", "ratification_status"],
+      "preferred_for": ["jurisdiction_auditor", "human_rights_framework_auditor"],
+      "enabled": true
+    },
+    {
+      "name": "hudoc",
+      "display_name": "HUDOC — European Court of Human Rights",
+      "url": "https://hudoc.echr.coe.int",
+      "description": "Official ECHR and ECtHR case database.",
+      "coverage": ["echr_case_law"],
+      "preferred_for": ["human_rights_framework_auditor", "precedent_auditor"],
+      "enabled": true
+    }
+  ],
+  "source_priority": [
+    "legal_data_hunter",
+    "eur_lex",
+    "hudoc",
+    "un_treaty_collection",
+    "google_scholar_cases"
+  ],
+  "notes": "Search-enabled reviewers should query Legal Data Hunter first. Fall back to jurisdiction-specific official sources when Legal Data Hunter does not cover a document. Never guess; use cannot_verify when no authoritative source confirms the claim."
+}
